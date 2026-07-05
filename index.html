@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBORG// — IIT Bombay Tech Summit</title>
+<meta name="description" content="CYBORG — IIT Bombay's human-augmentation tech summit. Join the Campus Ambassador network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b0d;
+    --bg-alt: #0d0f11;
+    --panel: #14171a;
+    --panel-2: #1b1f23;
+    --line: #2a2f34;
+    --steel: #4a5158;
+    --steel-light: #838c93;
+    --bone: #ede8dd;
+    --bone-dim: #b7b2a6;
+    --red: #e8483a;
+    --red-dim: #7a2a24;
+    --teal: #6fe3c4;
+    --teal-dim: #2c4d44;
+    --radius: 2px;
+    --disp: 'Space Grotesk', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --body: 'IBM Plex Sans', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--bone);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  :focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+    border-radius:1px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px; height:6px;
+    background:var(--red);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--red);
+    animation:blink 1.6s ease-in-out infinite;
+    flex:none;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1,h2,h3{
+    font-family:var(--disp);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+
+  /* ===== Nerve line (signature element) ===== */
+  #nerve-line{
+    position:fixed;
+    left:0; top:0;
+    width:56px;
+    height:100vh;
+    z-index:40;
+    pointer-events:none;
+  }
+  #nerve-line svg{ width:100%; height:100%; }
+  .nerve-node{
+    transition: fill 0.4s ease, r 0.4s ease;
+  }
+  @media (max-width:900px){
+    #nerve-line{ display:none; }
+    #top-progress{ display:block !important; }
+  }
+  #top-progress{
+    display:none;
+    position:fixed; top:0; left:0; right:0; height:2px;
+    background:var(--line);
+    z-index:60;
+  }
+  #top-progress span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--red), var(--teal));
+  }
+
+  /* ===== Nav ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,11,13,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+    padding-left:88px;
+  }
+  @media (max-width:900px){ nav.wrap{ padding-left:32px; } }
+  .logo{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.05em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 10px var(--red);
+    animation:blink 1.6s ease-in-out infinite;
+  }
+  .nav-links{
+    display:flex; gap:32px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    color:var(--steel-light);
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a:hover{ color:var(--bone); }
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--teal);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border:1px solid var(--red);
+    color:var(--bone);
+    padding:8px 16px;
+    border-radius:var(--radius);
+    transition:background 0.25s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{ background:var(--red); box-shadow:0 0 20px rgba(232,72,58,0.4); }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:140px 0 80px 88px;
+    overflow:hidden;
+  }
+  @media (max-width:900px){ .hero{ padding-left:32px; } }
+  .hero .wrap{ padding-left:0; padding-right:32px; position:relative; z-index:2; }
+
+  #ekg-canvas{
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    z-index:1;
+    opacity:0.55;
+  }
+
+  .hero-eyebrow{ margin-bottom:28px; }
+  .hero h1{
+    font-size:clamp(40px, 7.2vw, 96px);
+    text-transform:uppercase;
+    max-width:16ch;
+  }
+  .hero h1 .accent{ color:var(--red); }
+  .hero p.lead{
+    margin-top:28px;
+    max-width:56ch;
+    font-size:18px;
+    color:var(--bone-dim);
+  }
+  .hero-ctas{
+    margin-top:44px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:15px 28px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--red);
+    color:#0a0b0d;
+    font-weight:600;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 28px rgba(232,72,58,0.35); }
+  .btn-ghost{
+    border:1px solid var(--steel);
+    color:var(--bone);
+  }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px; left:88px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.15em;
+    color:var(--steel-light);
+    display:flex; align-items:center; gap:10px;
+    text-transform:uppercase;
+  }
+  @media (max-width:900px){ .scroll-cue{ left:32px; } }
+  .scroll-cue .bar{
+    width:1px; height:34px;
+    background:linear-gradient(var(--teal), transparent);
+    animation:cue 2s ease-in-out infinite;
+  }
+  @keyframes cue{ 0%{transform:scaleY(0.3); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 100%{transform:scaleY(0.3); transform-origin:top;} }
+
+  /* ===== Section shared ===== */
+  section{
+    padding:120px 0 120px 88px;
+    position:relative;
+    border-top:1px solid var(--line);
+  }
+  section .wrap{ padding-left:0; padding-right:32px; }
+  @media (max-width:900px){ section{ padding-left:32px; padding-top:88px; padding-bottom:88px; } }
+
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head .eyebrow{ margin-bottom:18px; }
+  .section-head h2{
+    font-size:clamp(28px, 4vw, 44px);
+    text-transform:uppercase;
+  }
+  .section-head p{ margin-top:18px; color:var(--bone-dim); font-size:16px; max-width:52ch; }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ===== Manifesto / vitals ===== */
+  .manifesto{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:72px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .manifesto{ grid-template-columns:1fr; gap:48px; } }
+  .manifesto-text p{
+    font-family:var(--disp);
+    font-size:clamp(22px,2.6vw,30px);
+    line-height:1.35;
+    color:var(--bone);
+  }
+  .manifesto-text p + p{ margin-top:22px; color:var(--bone-dim); font-family:var(--body); font-size:16px; }
+  .manifesto-text .red-word{ color:var(--red); }
+  .manifesto-text .teal-word{ color:var(--teal); }
+
+  .vitals{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+  }
+  .vitals-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .vitals-row:last-child{ border-bottom:none; }
+  .vitals-label{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--steel-light);
+  }
+  .vitals-value{
+    font-family:var(--mono);
+    font-size:30px;
+    color:var(--teal);
+    font-weight:600;
+  }
+  .vitals-value sup{ font-size:14px; color:var(--bone-dim); margin-left:2px; }
+
+  /* ===== Protocols (role) ===== */
+  .protocols{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:860px){ .protocols{ grid-template-columns:1fr; } }
+  .protocol{
+    background:var(--bg);
+    padding:36px 30px;
+    position:relative;
+    transition:background 0.3s ease;
+  }
+  .protocol:hover{ background:var(--panel); }
+  .protocol .num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--red);
+    letter-spacing:0.1em;
+  }
+  .protocol h3{
+    margin-top:20px;
+    font-size:22px;
+    text-transform:uppercase;
+  }
+  .protocol p{
+    margin-top:14px;
+    color:var(--bone-dim);
+    font-size:15px;
+  }
+
+  /* ===== Timeline ===== */
+  .timeline{ position:relative; padding-left:28px; }
+  .timeline::before{
+    content:'';
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:38px;
+  }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:'';
+    position:absolute; left:-28px; top:4px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--teal);
+  }
+  .t-date{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  .t-title{ margin-top:8px; font-size:19px; font-family:var(--disp); font-weight:600; }
+  .t-desc{ margin-top:6px; color:var(--bone-dim); font-size:14.5px; max-width:52ch; }
+
+  /* ===== Perks ===== */
+  .perks{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){ .perks{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .perks{ grid-template-columns:1fr; } }
+  .perk{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .perk::before{
+    content:'';
+    position:absolute; inset:0;
+    border:1px solid transparent;
+    border-radius:var(--radius);
+    transition:border-color 0.3s ease;
+    pointer-events:none;
+  }
+  .perk:hover::before{ border-color:var(--red); box-shadow:inset 0 0 24px rgba(232,72,58,0.08); }
+  .perk-icon{
+    width:34px; height:34px;
+    margin-bottom:16px;
+    color:var(--teal);
+  }
+  .perk h3{ font-size:16.5px; text-transform:uppercase; font-family:var(--disp); }
+  .perk p{ margin-top:10px; font-size:14px; color:var(--bone-dim); }
+
+  /* ===== CTA / Activate ===== */
+  .activate{
+    border:1px solid var(--line);
+    background:linear-gradient(160deg, var(--panel), var(--bg-alt));
+    border-radius:var(--radius);
+    padding:64px 48px;
+    text-align:center;
+    position:relative;
+  }
+  @media (max-width:600px){ .activate{ padding:48px 24px; } }
+  .activate h2{
+    font-size:clamp(28px,4.4vw,48px);
+    text-transform:uppercase;
+  }
+  .activate p{ margin-top:16px; color:var(--bone-dim); max-width:48ch; margin-left:auto; margin-right:auto; }
+  .activate .btn{ margin-top:34px; }
+
+  /* ===== Footer ===== */
+  footer{
+    padding:56px 32px 56px 88px;
+    border-top:1px solid var(--line);
+  }
+  @media (max-width:900px){ footer{ padding-left:32px; } }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .footer-inner .logo{ opacity:0.85; }
+  .footer-meta{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--steel-light);
+    letter-spacing:0.05em;
+  }
+  .footer-links{ display:flex; gap:22px; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; }
+  .footer-links a{ color:var(--steel-light); }
+  .footer-links a:hover{ color:var(--teal); }
+</style>
+</head>
+<body>
+
+  <div id="top-progress"><span id="top-progress-bar"></span></div>
+  <div id="nerve-line"><svg id="nerve-svg" preserveAspectRatio="none"></svg></div>
+
+  <header>
+    <nav class="wrap">
+      <a href="#top" class="logo"><span class="dot"></span>CYBORG//</a>
+      <ul class="nav-links">
+        <li><a href="#manifesto">Manifesto</a></li>
+        <li><a href="#role">Role</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#perks">Perks</a></li>
+      </ul>
+      <a href="#apply" class="nav-cta">Apply</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero" style="border-top:none;">
+      <canvas id="ekg-canvas"></canvas>
+      <div class="wrap">
+        <p class="eyebrow hero-eyebrow">IIT Bombay &middot; Campus Ambassador Network</p>
+        <h1>Man. Machine.<br>No <span class="accent">line.</span></h1>
+        <p class="lead">CYBORG is IIT Bombay's human-augmentation summit — three days where biology and hardware share a stage. We're wiring campuses across the country into the network, one ambassador at a time.</p>
+        <div class="hero-ctas">
+          <a href="#apply" class="btn btn-primary">Apply to the network →</a>
+          <a href="#role" class="btn btn-ghost">Read the brief</a>
+        </div>
+      </div>
+      <div class="scroll-cue"><span class="bar"></span>Scroll to sync</div>
+    </section>
+
+    <section id="manifesto">
+      <div class="wrap">
+        <div class="manifesto reveal">
+          <div class="manifesto-text">
+            <p>Every revolution needs a nervous system. Ambassadors are ours — the <span class="teal-word">synapses</span> between IIT Bombay's labs and the campuses that haven't heard the <span class="red-word">signal</span> yet.</p>
+            <p>You won't be handing out flyers. You'll be running the recruitment funnel, owning your campus's feed, and shipping delegates to Powai in December. Last year's ambassadors built a network that outgrew the summit itself — this year, we're scaling it on purpose.</p>
+          </div>
+          <div class="vitals">
+            <div class="vitals-row">
+              <span class="vitals-label">Nodes activated</span>
+              <span class="vitals-value" data-count="128">0<sup>ambassadors</sup></span>
+            </div>
+            <div class="vitals-row">
+              <span class="vitals-label">Campuses online</span>
+              <span class="vitals-value" data-count="46">0<sup>colleges</sup></span>
+            </div>
+            <div class="vitals-row">
+              <span class="vitals-label">Signal reach</span>
+              <span class="vitals-value" data-count="32000">0<sup>students</sup></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="role">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">The role</p>
+          <h2>Three protocols, one interface</h2>
+          <p>The job runs in a fixed sequence — each protocol unlocks the next.</p>
+        </div>
+        <div class="protocols reveal">
+          <div class="protocol">
+            <span class="num">01 / RECRUIT</span>
+            <h3>Sign on your campus</h3>
+            <p>Run one info-session, build one WhatsApp community, get your campus on the map. This is the handshake that starts the connection.</p>
+          </div>
+          <div class="protocol">
+            <span class="num">02 / BROADCAST</span>
+            <h3>Own the transmission</h3>
+            <p>Turn timelines into channels. You control the story on your campus's feeds — reels, posters, the works — with full creative assets provided.</p>
+          </div>
+          <div class="protocol">
+            <span class="num">03 / COMMAND</span>
+            <h3>Lead the delegation</h3>
+            <p>Bring your squad to IIT Bombay. You're the interface between the summit floor and the people you recruited — briefed, badge in hand, in charge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Activation sequence</p>
+          <h2>How the network comes online</h2>
+        </div>
+        <div class="timeline reveal">
+          <div class="t-item">
+            <p class="t-date">05 Jul 2026</p>
+            <p class="t-title">Applications open</p>
+            <p class="t-desc">The form goes live. Rolling review — earlier applications get first pick of campus territory.</p>
+          </div>
+          <div class="t-item">
+            <p class="t-date">25 Jul 2026</p>
+            <p class="t-title">Applications close</p>
+            <p class="t-desc">Final call. Selected ambassadors hear back within 5 working days.</p>
+          </div>
+          <div class="t-item">
+            <p class="t-date">02 Aug 2026</p>
+            <p class="t-title">Ambassador briefing</p>
+            <p class="t-desc">A virtual sync with the core team — assets, targets, and your campus playbook.</p>
+          </div>
+          <div class="t-item">
+            <p class="t-date">Aug – Oct 2026</p>
+            <p class="t-title">Campus activation window</p>
+            <p class="t-desc">Info-sessions, recruitment drives, and content — the recruit-and-broadcast phase.</p>
+          </div>
+          <div class="t-item">
+            <p class="t-date">12–14 Dec 2026</p>
+            <p class="t-title">CYBORG Summit, IIT Bombay</p>
+            <p class="t-desc">Three days on campus. Bring your delegation and take the stage as the ambassador who built it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perks">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What you get wired into</p>
+          <h2>The ambassador loadout</h2>
+        </div>
+        <div class="perks reveal">
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            <h3>Direct core-team access</h3>
+            <p>A standing line to the people building CYBORG — not a mailing list.</p>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V10l6-6 6 6v10"/></svg>
+            <h3>Certificate + LOR</h3>
+            <p>An official letter of recommendation signed by the organising committee.</p>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18"/></svg>
+            <h3>Free pass + travel</h3>
+            <p>Full summit access and reimbursed travel to Powai for you and your top recruits.</p>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+            <h3>Cyborg-edition merch</h3>
+            <p>A drop made only for the network — not sold, not restocked.</p>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <h3>Early speaker access</h3>
+            <p>Ambassador-only AMAs with speakers before the general schedule opens.</p>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            <h3>Leaderboard bonuses</h3>
+            <p>Cash vouchers and priority perks for the campuses that recruit the most.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="wrap">
+        <div class="activate reveal">
+          <p class="eyebrow" style="justify-content:center;">Ready when you are</p>
+          <h2>Activate your access</h2>
+          <p>Applications take four minutes. You'll need your campus name, your reason for joining, and one link that shows your work.</p>
+          <a href="#" class="btn btn-primary">Apply now →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="#top" class="logo"><span class="dot"></span>CYBORG//</a>
+      <p class="footer-meta">IIT BOMBAY &middot; 12–14 DEC 2026 &middot; POWAI, MUMBAI</p>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="mailto:cyborg@iitb.ac.in">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- EKG -> circuit hero canvas ---------- */
+  var canvas = document.getElementById('ekg-canvas');
+  var ctx = canvas.getContext('2d');
+  var hero = document.getElementById('hero');
+  var w, h, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resizeCanvas(){
+    w = hero.offsetWidth; h = hero.offsetHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  var t = 0;
+  function drawWave(){
+    ctx.clearRect(0,0,w,h);
+    var lines = 3;
+    for(var l=0; l<lines; l++){
+      var baseY = h * (0.28 + l*0.24);
+      var amp = 26 - l*6;
+      var speed = 0.9 + l*0.15;
+      var color = l===0 ? 'rgba(232,72,58,0.55)' : (l===1 ? 'rgba(111,227,196,0.4)' : 'rgba(74,81,88,0.5)');
+      ctx.beginPath();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = color;
+      for(var x=0; x<=w; x+=4){
+        var phase = (x*0.02) + t*speed*0.02 + l*3;
+        var spike = Math.sin(phase*0.6) > 0.965 ? Math.sin(phase*40)*amp*1.8 : 0;
+        var y = baseY + Math.sin(phase)*amp*0.4 + spike;
+        if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    t += 1;
+    if(!reduceMotion) requestAnimationFrame(drawWave);
+  }
+  drawWave();
+
+  /* ---------- Nerve line / scroll signal ---------- */
+  var svg = document.getElementById('nerve-svg');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section, .hero'));
+  var svgNS = 'http://www.w3.org/2000/svg';
+
+  function buildNerve(){
+    svg.innerHTML = '';
+    var docHeight = document.documentElement.scrollHeight;
+    svg.setAttribute('viewBox', '0 0 56 ' + docHeight);
+
+    var spine = document.createElementNS(svgNS,'line');
+    spine.setAttribute('x1','28'); spine.setAttribute('x2','28');
+    spine.setAttribute('y1','0'); spine.setAttribute('y2', docHeight);
+    spine.setAttribute('stroke', 'rgba(74,81,88,0.45)');
+    spine.setAttribute('stroke-width','1');
+    svg.appendChild(spine);
+
+    var glow = document.createElementNS(svgNS,'line');
+    glow.setAttribute('id','nerve-progress');
+    glow.setAttribute('x1','28'); glow.setAttribute('x2','28');
+    glow.setAttribute('y1','0'); glow.setAttribute('y2','0');
+    glow.setAttribute('stroke','#e8483a');
+    glow.setAttribute('stroke-width','2');
+    svg.appendChild(glow);
+
+    sections.forEach(function(sec, i){
+      var cy = sec.offsetTop + 40;
+      var node = document.createElementNS(svgNS,'circle');
+      node.setAttribute('class','nerve-node');
+      node.setAttribute('cx','28');
+      node.setAttribute('cy', cy);
+      node.setAttribute('r','4');
+      node.setAttribute('fill', '#2a2f34');
+      node.dataset.index = i;
+      svg.appendChild(node);
+    });
+  }
+  buildNerve();
+  window.addEventListener('resize', buildNerve);
+
+  var progressBar = document.getElementById('top-progress-bar');
+  function onScroll(){
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? window.scrollY / docH : 0;
+    var glow = document.getElementById('nerve-progress');
+    if(glow){ glow.setAttribute('y2', window.scrollY + (window.innerHeight * 0.5)); }
+    if(progressBar) progressBar.style.width = (pct*100) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var nodeEls = null;
+  function refreshNodes(){ nodeEls = document.querySelectorAll('.nerve-node'); }
+  refreshNodes();
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  var secIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var idx = sections.indexOf(entry.target);
+      if(idx === -1) return;
+      var node = document.querySelector('.nerve-node[data-index="'+idx+'"]');
+      if(!node) return;
+      if(entry.isIntersecting){
+        node.setAttribute('fill', '#6fe3c4');
+        node.setAttribute('r', '5');
+      } else {
+        node.setAttribute('fill', '#2a2f34');
+        node.setAttribute('r', '4');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(function(sec){ secIo.observe(sec); });
+
+  /* ---------- Animated vitals counters ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  var countersDone = false;
+  function animateCounters(){
+    if(countersDone) return;
+    countersDone = true;
+    counters.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffixEl = el.querySelector('sup');
+      var suffixHTML = suffixEl ? suffixEl.outerHTML : '';
+      var start = 0;
+      var duration = 1400;
+      var startTime = null;
+      function step(ts){
+        if(!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1-progress, 3);
+        var val = Math.floor(eased * target);
+        el.innerHTML = val.toLocaleString('en-IN') + ' ' + suffixHTML;
+        if(progress < 1) requestAnimationFrame(step);
+        else el.innerHTML = target.toLocaleString('en-IN') + ' ' + suffixHTML;
+      }
+      if(reduceMotion){ el.innerHTML = target.toLocaleString('en-IN') + ' ' + suffixHTML; }
+      else requestAnimationFrame(step);
+    });
+  }
+  var vitalsSection = document.getElementById('manifesto');
+  if(vitalsSection){
+    var vIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) animateCounters();
+      });
+    }, { threshold: 0.4 });
+    vIo.observe(vitalsSection);
+  }
+
+})();
+</script>
+</body>
+</html>
